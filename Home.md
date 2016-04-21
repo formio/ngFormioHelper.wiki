@@ -132,3 +132,10 @@ Example: `FormioAuthProvider.register('login', 'user', 'login');`
 This state contains the ng-formio-grid with all of the submissions. If you click the links inside the first column, it will take you to a tabbed template that will allow you to View/Edit/Delete that single submission.
 
 Example: `$state.go('exampleResourceIndex')`
+
+#### resource + '.view', resource + '.edit', resource + '.delete'
+This state contains the submission that was clicked on and fired the rowView event. Now that access to the submission's id was given, the submission id must be passed in as a stateParam to the $state.go() method. The key in the stateParam method MUST be the name of the resource + "Id"
+
+Example: `#### $scope.$on('rowView', function(event, submission){ $state.go('exampleResource.view', {"exampleResourceId" : submission._id}) })`<br><br>
+Example: `#### $scope.$on('rowView', function(event, submission){ $state.go('exampleResource.edit', {"exampleResourceId" : submission._id}) })`<br><br>
+Example: `#### $scope.$on('rowView', function(event, submission){ $state.go('exampleResource.delete', {"exampleResourceId" : submission._id}) })`
