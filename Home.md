@@ -88,7 +88,7 @@ __.register(name, resource, path);__
     <tr>
         <td>resource</td>
         <td>String</td>
-        <td>The resource that the login form is tied to.</td>
+        <td>The resource that the login form is tied to. Set to null if you are tying the form to more than one resource. For example, if you had "employees" and "managers" logging in on the same form, you would set it to null. The form itself will confirm which resource the user is associated with.</td>
     </tr>
     <tr>
         <td>path</td>
