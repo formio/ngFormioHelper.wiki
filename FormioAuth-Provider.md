@@ -1,9 +1,11 @@
 
-**.setForceAuth(bool);**
+**.setForceAuth(forceAuth || allowedStates);**
 
 | Name | Type | Description |
 | ---- | ---- | ------------|
-| allowed | Boolean | Set to true if you would like the user to only have access to the login page until they are authenticated. Otherwise, set it to false. |
+| forceAuth | Boolean | Set to true if you would like the user to only have access to approved states until they are authenticated. Otherwise, set it to false. |
+| allowedStates | Array of Strings | A list of states that may be visited before authentication. Should include login and register states. |
+\* The first parameter is either a boolean or array of strings.
 
 Example: `FormioAuthProvider.setForceAuth(true);`
 
@@ -18,35 +20,17 @@ Example: ```FormioAuthProvider.setStates('auth.login', 'home');```
 
 **.register(name, resource, path);**
 
-
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Type</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td>name</td>
-        <td>String</td>
-        <td>The name of your login template.
-
-        <br /><br /> <i>NOTE: Make sure to add an (name).html file to the `views/user/` directory.</i></td>
-    </tr>
-    <tr>
-        <td>resource</td>
-        <td>String</td>
-        <td>The resource that the login form is tied to. Set to null if you are tying the form to more than one resource. For example, if you had "employees" and "managers" logging in on the same form, you would set it to null. The form itself will confirm which resource the user is associated with.</td>
-    </tr>
-    <tr>
-        <td>path</td>
-        <td>String</td>
-        <td>The url that the form will display when visible.</i></td>
-    </tr>
-</table>
+| Name | Type | Description |
+| ---- | ---- | ------------|
+| name | String | The name of your login template. NOTE: Make sure to add an (name).html file to the `views/user/` directory. |
+| resource | String | The resource that the login form is tied to. Set to null if you are tying the form to more than one resource. For example, if you had "employees" and "managers" logging in on the same form, you would set it to null. The form itself will confirm which resource the user is associated with. |
+| path | String | The url that the form will display when visible. |
+| form | String | (Optional) The url to the login form. |
+| override | Object | (Optional) An object that provides override templates and controllers for the states. |
 
 Example: `FormioAuthProvider.register('login', 'user', 'login');`
 
-  - **FormioAuthProvider** - This allows you to register the authentication login pages and provide the authenticated and anonymous states.
+This allows you to register the authentication login pages and provide the authenticated and anonymous states.
     ```
 .config(function(FormioAuthProvider) {
 
