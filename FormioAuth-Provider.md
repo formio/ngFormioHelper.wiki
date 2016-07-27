@@ -1,5 +1,24 @@
+The FormioAuth Provider can be used to configure and enforce an authentication system for an angular application built with Form.io. It can be configured to enforce that all users accessing an application be authenticated, allow access to only a few states when not authenticated or allow non-authenticated users to access the application.
 
-**.setForceAuth(forceAuth || allowedStates);**
+In addition it will set and maintain the authentication tokens and respond appropriately when authentication issues occur such as attempting to access an item that a user does not have access to or when a session token expires.
+
+## Configuring the Auth Provider
+
+Configuration is done during your application's config phase. The FormioAuthProvider provides a number of functions that can be used to configure authentication.
+
+```javascript
+angular.module('myapp')
+  .config(function(FormioAuthProvider) {
+    // Configure the Formio Authentication Provider.
+    FormioAuthProvider.setForceAuth(true);
+    FormioAuthProvider.setStates('auth.login', 'home');
+    FormioAuthProvider.register('userLogin', 'user', 'user/login');
+  });
+```
+
+### .setForceAuth(forceAuth || allowedStates);
+
+This function will determine which mode the authentication system is running in. If set to `false`, anonymous users may access any state within the application. If set to an array of states, anonymous users may only access the states specified. If set to `true`, anonymous users can only access `auth` states.
 
 | Name | Type | Description |
 | ---- | ---- | ------------|
@@ -9,7 +28,9 @@
 
 Example: `FormioAuthProvider.setForceAuth(true);`
 
-**.setStates(anonState, authState);**
+### .setStates(anonState, authState);
+
+This function sets the two primary states for the authentication system. These are used to redirect users based on their authentication status. The anonState is where to send users when they aren't authenticated. This is typically a login and register page. The authState is where to redirect users after they login or register.
 
 | Name | Type | Description |
 | ---- | ---- | ------------|
@@ -18,7 +39,7 @@ Example: `FormioAuthProvider.setForceAuth(true);`
 
 Example: ```FormioAuthProvider.setStates('auth.login', 'home');```
 
-**.register(name, resource, path);**
+### .register(name, resource, path);
 
 | Name | Type | Description |
 | ---- | ---- | ------------|
@@ -30,21 +51,32 @@ Example: ```FormioAuthProvider.setStates('auth.login', 'home');```
 
 Example: `FormioAuthProvider.register('login', 'user', 'login');`
 
-This allows you to register the authentication login pages and provide the authenticated and anonymous states.
-    ```
-.config(function(FormioAuthProvider) {
+### .setAnonRole(roleID);
 
-    // Set the base url for formio.
-    FormioAuthProvider.setStates('auth.login', 'home');
-    FormioAuthProvider.setForceAuth(true);
-    FormioAuthProvider.register('userLogin', 'user', 'user/login');
-    FormioAuthProvider.register('customerLogin', 'customer', 'customer/login');
-    ```
+The authentication system also manages an access system used by other providers within ngFormioHelper and if anonymous users are allowed to use the site, the access system needs to know what the anonymous RoleId is so that it can be used to check access for anonymous users. Use this function to set it.
 
-  - **FormioAuth** - You need to run the **init()** method in order to initialize all of the authentications.
-    ```
-.run(function(FormioAuth) {
+| Name | Type | Description |
+| ---- | ---- | ------------|
+| role | Object Id | The role id of the anonymous role. This can be found in the project settings under roles. |
+
+Example: `FormioAuthProvider.setAnonRole('EXAMPLEOBJECTID');`
+
+### .setAppUrl(url);
+
+The access system will request a list of access permissions for the current user but in order to do so the project url needs to be set. Use this function to set the project url from form.io.
+
+| Name | Type | Description |
+| ---- | ---- | ------------|
+| projectUrl | Url | The url of the project on form.io. |
+
+## Initializing FormioAuth
+
+You need to run the **init()** method in order to initialize all of the authentications.
+
+```javascript
+angular.module('myapp')
+  .run(function(FormioAuth) {
 
     // Initialize the Form.io authentication provider.
     FormioAuth.init();
-    ```
+```
