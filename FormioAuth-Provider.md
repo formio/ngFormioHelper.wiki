@@ -115,7 +115,7 @@ The hasAccess function can be used to determine if a user has permission to perf
 | Name | Type | Description |
 | ---- | ---- | ------------|
 | form | String | The name of the form to check against. |
-| permissions | String || Array of Strings | Either a permission string or an array of permission strings to check. |
+| permissions | String \|\| Array of Strings | Either a permission string or an array of permission strings to check. |
 
 Example: `<div ng-if="hasAccess('myform', ['create_all', 'create_own'])">I can create!</div>`
 
@@ -124,7 +124,7 @@ Example: `<div ng-if="hasAccess('myform', ['create_all', 'create_own'])">I can c
 | Name | Type | Description |
 | ---- | ---- | ------------|
 | form | String | The name of the form to check against. |
-| permissions | String || Array of Strings | Either a permission string or an array of permission strings to check. |
+| permissions | String \|\| Array of Strings | Either a permission string or an array of permission strings to check. |
 
 A promise wrapper for hasAccess. This is useful for using inside of controllers as it will wait for the access callback response before checking access.
 
