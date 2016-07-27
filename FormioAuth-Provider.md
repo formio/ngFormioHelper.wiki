@@ -1,46 +1,22 @@
 
-__.setForceAuth(bool);__
+**.setForceAuth(bool);**
 
-
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Type</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td>bool</td>
-        <td>Boolean</td>
-        <td>Set to true if you would like the user to only have access to the login page until they are authenticated. Otherwise, set it to false.</td>
-    </tr>
-</table>
+| Name | Type | Description |
+| ---- | ---- | ------------|
+| allowed | Boolean | Set to true if you would like the user to only have access to the login page until they are authenticated. Otherwise, set it to false. |
 
 Example: `FormioAuthProvider.setForceAuth(true);`
 
-__.setStates(anonState, authState);__
+**.setStates(anonState, authState);**
 
+| Name | Type | Description |
+| ---- | ---- | ------------|
+| anonState | String | The login state. *Defaults to "login.auth".* |
+| authState | String | The state the user is redirected to after login. *Defaults to "home".* |
 
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Type</th>
-        <th>Description</th>
-    </tr>
-    <tr>
-        <td>anonState</td>
-        <td>String</td>
-        <td>The login state. <i>Defaults to "login.auth".</i></td>
-    </tr>
-    <tr>
-        <td>authState</td>
-        <td>String</td>
-        <td>The state the user is redirected to after login. <i>Defaults to "home".</i></td>
-    </tr>
-</table>
+Example: ```FormioAuthProvider.setStates('auth.login', 'home');```
 
-Example: `FormioAuthProvider.setStates('auth.login', 'home');`
-
-__.register(name, resource, path);__
+**.register(name, resource, path);**
 
 
 <table>
