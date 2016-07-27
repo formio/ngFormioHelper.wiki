@@ -73,7 +73,7 @@ The access system will request a list of access permissions for the current user
 
 ## Initializing FormioAuth
 
-You need to run the **init()** method in order to initialize all of the authentications.
+You need to run the **init()** method in order to initialize the authentication and access system.
 
 ```javascript
 angular.module('myapp')
@@ -81,9 +81,10 @@ angular.module('myapp')
 
     // Initialize the Form.io authentication provider.
     FormioAuth.init();
+  });
 ```
 
-## Root Functions
+## Root Scope Functions and Objects
 
 FormioAuth provides some root functions that can be used to customize functionality throughout your application based on a user's access. These can be called from within a controller using $rootScope or from within a template. 
 
@@ -92,6 +93,12 @@ Please note that in order to use these access functions queries need to be made 
 ### $rootScope.user;
 
 The currently logged in user. This should be treated as read only.
+
+Example:
+
+```html
+<div>Username: {{ user.data.name }}</div>
+```
 
 ### $rootScope.setUser(user);
 
@@ -126,7 +133,7 @@ Example:
 ```javascript
 $rootScope.ifAccess('myform', ['create_all', 'create_own'])
   .then(function() {
-    console.log('User has access!);
+    console.log('User has access!');
   });
 ```
 
