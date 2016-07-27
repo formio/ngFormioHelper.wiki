@@ -41,13 +41,15 @@ Example: ```FormioAuthProvider.setStates('auth.login', 'home');```
 
 ### .register(name, resource, path);
 
+The register function will register a resource that can be used to login and register. It will create ui-router states, templates and controllers that will manage the login and registration process.
+
 | Name | Type | Description |
 | ---- | ---- | ------------|
 | name | String | The name of your login template. NOTE: Make sure to add an (name).html file to the `views/user/` directory. |
-| resource | String | The resource that the login form is tied to. Set to null if you are tying the form to more than one resource. For example, if you had "employees" and "managers" logging in on the same form, you would set it to null. The form itself will confirm which resource the user is associated with. |
-| path | String | The url that the form will display when visible. |
-| form | String | (Optional) The url to the login form. |
-| override | Object | (Optional) An object that provides override templates and controllers for the states. |
+| resource | String | (Optional) The resource that the login form is tied to. Set to null if you are tying the form to more than one resource. For example, if you had "employees" and "managers" logging in on the same form, you would set it to null. The form itself will confirm which resource the user is associated with. |
+| path | String | (Optional) The state url that the login form will display when visible. If not specified it will default to the `name` parameter. |
+| form | Object | (Optional) A form definition to use as the login form. |
+| override | Boolean | (Optional) If a form is passed in along with a false value for override, it will be forced to use the default templates provided by ng-formio-helper. |
 
 Example: `FormioAuthProvider.register('login', 'user', 'login');`
 
