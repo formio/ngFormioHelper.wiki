@@ -56,7 +56,7 @@ __FormioResource.register(name, url, options)__
             </tr>
             <tr>
               <td>alter</td>
-              <td>An object of alter handlers. See **Altering states** below</td>
+              <td>An object of alter handlers. See [Altering states](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#altering-states) below</td>
             </tr>
             <tr>
               <td>defaultValue</td>
@@ -68,11 +68,11 @@ __FormioResource.register(name, url, options)__
             </tr>
             <tr>
               <td>templates</td>
-              <td>Overrides to the templates provided to each main state. See **Overriding Templates** below.</td>
+              <td>Overrides to the templates provided to each main state. See [Overriding Templates](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#overriding-templates) below.</td>
             </tr>
             <tr>
               <td>controllers</td>
-              <td>Overrides to the controllers provided to each main state. See **Overriding Controllers** below.</td>
+              <td>Overrides to the controllers provided to each main state. See [Overriding Controllers](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#overriding-controllers) below.</td>
             </tr>
             <tr>
               <td>query</td>
@@ -80,15 +80,15 @@ __FormioResource.register(name, url, options)__
             </tr>
             <tr>
               <td>params</td>
-              <td>An object for the params to pass to each state for UI Router states. See **Adding state params** below.</td>
+              <td>An object for the params to pass to each state for UI Router states. See [Adding state params](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-parameters) below.</td>
             </tr>
             <tr>
               <td>data</td>
-              <td>An object for the data to pass to each state for UI Router states. See **Adding state data** below.</td>
+              <td>An object for the data to pass to each state for UI Router states. See [Adding state data](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-data) below.</td>
             </tr>
             <tr>
               <td>breadcrumb</td>
-              <td>Adds a breadcrumb (thanks to [Angular BreadCrumb](https://github.com/ncuillery/angular-breadcrumb) to the Resource. See **Adding Breadcrumbs** below.</td>
+              <td>Adds a breadcrumb (thanks to [Angular BreadCrumb](https://github.com/ncuillery/angular-breadcrumb) to the Resource. See [Adding Breadcrumbs](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-breadcrumbs) below.</td>
             </tr>
           </table>
         </td>
