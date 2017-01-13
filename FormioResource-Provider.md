@@ -214,10 +214,60 @@ FormioResourceProvider.register('customer', AppConfig.customerForm, {
 ```
 
 ## Adding State Parameters
-TO-DO
+UI Router provides a great way to pass in parameters into its states. To read more about this, you can read about state parameters at the [UI Router State Parameter](https://github.com/angular-ui/ui-router/wiki/URL-Routing#using-parameters-without-specifying-them-in-state-urls) documentation. You can add these to each state by referencing the state ID as follows.
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  params: {
+    index: {foo: 'bar'},
+    create: {test: 'param'}
+  }
+  ...
+  ...
+}); 
+```
 
 ## Adding State Data
-TO-DO
+Just like you can add custom state params, you can also add custom state data into the UI Router states as well. 
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  data: {
+    index: {foo: 'bar'},
+    create: {test: 'param'}
+  }
+  ...
+  ...
+}); 
+```
 
 ## Adding State Breadcrumbs
-TO-DO
+With the help of [Angular Breadcrumbs](https://github.com/ncuillery/angular-breadcrumb), you can also include Breadcrumb support within your application by registering for Resource routes. In order to do this, you will first need to install and include the angular-breadcrumbs library in your application using the following.
+
+```
+bower install --save angular-breadcrumb
+```
+
+And then include it in your application module.
+
+```
+angular.module('myApp', ['ui.router', 'ui.bootstrap', 'ngFormioHelper', 'formio', 'ncy-angular-breadcrumb']) 
+```
+
+Once you do this, you can provide the breadcrumb for your Resource using the following parameter. You may use Angular.js binding to bring in the resource data into the breadcrumb item.
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  breadcrumb: {
+    label: '{{ customer.data.firstName }} {{ customer.data.lastName }}'
+  }
+  ...
+  ...
+}); 
+```
