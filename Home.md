@@ -54,7 +54,7 @@ angular.module('myApp', ['formio', 'ngFormioHelper', 'ngFormBuilderHelper'])
 ## FormioProvider
 Before you can use this library, you will need to ensure that your application has established the **appUrl** and the **apiUrl** of your application, the **appUrl** is the Form.io Project API url for your application. For example, if your application is @ https://wuhdbdzaucyashb.form.io, this is is represented as your **appUrl**. The **apiUrl** will almost always be https://api.form.io, unless you are pointing to a different server via our Docker deployments. The following API's are provided to configure these settings.
 
-__ FormioProvider.setApiUrl(url);__
+__FormioProvider.setApiUrl(url);__
 
 
 <table>
@@ -70,7 +70,7 @@ __ FormioProvider.setApiUrl(url);__
     </tr>
 </table>
 
-__ FormioProvider.setAppUrl(url);__
+__FormioProvider.setAppUrl(url);__
 
 
 <table>
