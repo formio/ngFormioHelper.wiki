@@ -22,7 +22,7 @@ __FormioResource.register(name, url, options)__
     <tr>
         <td>name</td>
         <td>String</td>
-        <td>The name of the resource you created and wish to represent within your application. Example: For a **Customer** resource, this would probably be 'customer'</td>
+        <td>The name of the resource you created and wish to represent within your application. Example: For a <b>Customer</b> resource, this would probably be 'customer'</td>
     </tr>
     <tr>
         <td>url</td>
@@ -33,7 +33,7 @@ __FormioResource.register(name, url, options)__
         <td>options</td>
         <td>Object</td>
         <td>The options for this provider as follows.
-          See **FormioResource.register Options** section below.
+          See <a href="#formioresourceregister-options">FormioResource.register Options</a> section below.
         </td>
     </tr>
 </table>
