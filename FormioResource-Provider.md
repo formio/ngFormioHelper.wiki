@@ -91,7 +91,7 @@ The following are the options provided to the **FormioResource.register** method
             </tr>
             <tr>
               <td>data</td>
-              <td>An object for the data to pass to each state for UI Router states. See [Adding state data](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-data) below.</td>
+              <td>An object for the data to pass to each state for UI Router states. See [Adding State Data](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-data) below.</td>
             </tr>
             <tr>
               <td>breadcrumb</td>
