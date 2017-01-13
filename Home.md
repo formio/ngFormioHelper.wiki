@@ -6,6 +6,31 @@ This is an Angular 1 library that serves as a helper library to make it easier t
  - [FormioForms](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioForms.js) - Handles form and submission management and allows you to attach Forms to existing resources.
  - [FormioFormBuilder](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioFormBuilder.js) - Allows form building, form management, and submission management within your application.
 
+## Installation
+This is a library meant for Angular 1 applications which leverage [UI Router](https://github.com/angular-ui/ui-router) for routing. We recommend reading up on the documentation for UI Router to get a very good sense for the providers provided by this helper library. To install this library you will use the following within your application.
+
+### Bower installation
+```
+bower install --save ng-formio-helper
+```
+
+### NPM installation
+```
+npm install --save ng-formio-helper
+```
+
+Once this library is installed, you will then need to include it within your application as a module as follows.
+
+```
+angular.module('myApp', ['ngFormioHelper'])
+```
+
+If you are using the **FormioFormBuilder** provider, then you will also need to include that module as...
+
+```
+angular.module('myApp', ['ngFormioHelper', 'ngFormBuilderHelper'])
+```
+
 ## FormioProvider
 
 __.setBaseUrl(url);__
