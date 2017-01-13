@@ -33,7 +33,14 @@ __FormioResource.register(name, url, options)__
         <td>options</td>
         <td>Object</td>
         <td>The options for this provider as follows.
-          <table>
+          See **FormioResource.register Options** section below.
+        </td>
+    </tr>
+</table>
+
+### FormioResource.register Options ###
+The following are the options provided to the **FormioResource.register** method.
+<table>
             <tr>
               <th>Property</th>
               <th>Description</th>
@@ -91,9 +98,6 @@ __FormioResource.register(name, url, options)__
               <td>Adds a breadcrumb (thanks to [Angular BreadCrumb](https://github.com/ncuillery/angular-breadcrumb) to the Resource. See [Adding Breadcrumbs](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-breadcrumbs) below.</td>
             </tr>
           </table>
-        </td>
-    </tr>
-</table>
 
 An example registration usually looks like the following.
 
