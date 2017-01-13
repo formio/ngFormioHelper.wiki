@@ -119,4 +119,4 @@ angular.module('myApp', [
     FormioProvider.setApiUrl(AppConfig.apiUrl);
 ```
 
-You are now ready to configure your Resources.
+You are now ready to configure your [Resources](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider).
