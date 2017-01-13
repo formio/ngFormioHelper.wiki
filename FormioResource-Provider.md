@@ -87,7 +87,7 @@ The following are the options provided to the **FormioResource.register** method
             </tr>
             <tr>
               <td>params</td>
-              <td>An object for the params to pass to each state for UI Router states. See [Adding state params](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-parameters) below.</td>
+              <td>An object for the params to pass to each state for UI Router states. See [Adding state params](https://github.com/formio/ngFormioHelper/wiki/FormioResource-Provider#adding-state-parameters) below. #adding-state-parameters</td>
             </tr>
             <tr>
               <td>data</td>
