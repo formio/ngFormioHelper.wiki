@@ -95,11 +95,104 @@ __FormioResource.register(name, url, options)__
     </tr>
 </table>
 
+An example registration usually looks like the following.
+
+```
+angular.module('myApp', ['ui.router', 'ui.bootstrap', 'ngFormioHelper', 'formio'])
+.constant('AppConfig', {
+  appUrl: 'https://wuhdbdzaucyashb.form.io',
+  apiUrl: 'https://api.form.io',
+  customerForm: 'https://wuhdbdzaucyashb.form.io/customer'
+})
+.config([
+  'AppConfig',
+  'FormioProvider',
+  'FormioAuthProvider',
+  '$locationProvider',
+  function(
+    AppConfig,
+    FormioProvider,
+    FormioResourceProvider,
+    $locationProvider
+  ) {
+    // Only use "#" for the states.
+    $locationProvider.hashPrefix('');
+
+    // Set the appUrl and the apiUrl
+    FormioProvider.setAppUrl(AppConfig.appUrl);
+    FormioProvider.setApiUrl(AppConfig.apiUrl);
+    FormioResourceProvider.register('customer', AppConfig.customerForm, {
+      templates: {
+        view: 'views/customer/view.html'
+      },
+      controllers: {
+        view: ['$scope', function($scope) {
+          $scope.position = null;
+          $scope.customer.loadSubmissionPromise.then(function (customer) {
+            if (customer.data.address) {
+              $scope.position = [
+                customer.data.address.geometry.location.lat,
+                customer.data.address.geometry.location.lng
+              ];
+            }
+          });
+        });
+      }
+    }); 
+```
+
 ## Overriding Templates
-TO-DO
+All of the templates provides by the **FormioResource** can be overridden and provided by the application itself. It is typically a good strategy to simply copy the templates found within the [templates](https://github.com/formio/ngFormioHelper/tree/master/src/templates/resource) folder of this library, and then copy those into your application, and then provide the overrides as follows.
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  templates: {
+    index: 'views/customer/index.html',
+    create: 'views/customer/create.html',
+    abstract: 'views/customer/abstract.html',
+    view: 'views/customer/view.html',
+    edit: 'views/customer/edit.html',
+    delete: 'views/customer/delete.html'
+  }
+  ...
+  ...
+}); 
+```
 
 ## Overriding Controllers
-TO-DO
+In addition to overriding templates, the controllers of Resources can also be overridden as well. In many cases, the **FormioResource** parent controller will also handle an event triggered by either the form submissions or data grids within the view. You can turn off the handling of those events by returning the following within your controller override.
+
+```
+return {handle: true};
+```
+
+Example:
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  controllers: {
+    index: ['$scope', '$state', function($scope, $state) {
+      $scope.currentResource.gridOptions.namespace = 'customer';
+      $scope.$on('customerView', function(event, customer) {
+        $state.go('customer.view', {customerId: customer._id});
+      });
+    }),
+    create: ['$scope', function($scope) {
+      $scope.$on('formSubmission', function(event, submission) {
+        console.log(submission);
+      });
+      // We will handle the form submission event.
+      return {handle: true};
+    });
+  }
+  ...
+  ...
+}); 
+```
 
 ## Altering States
 TO-DO
