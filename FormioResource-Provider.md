@@ -195,7 +195,23 @@ FormioResourceProvider.register('customer', AppConfig.customerForm, {
 ```
 
 ## Altering States
-TO-DO
+Not only can you provide overrides to certain controllers and templates, but in extreme cases, you may need to override the entire UI Router state definition itself. You can do this using the **alter** property of the options where you can alter any state provided as follows.
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  ...
+  ...
+  alter: {
+    index: function(state) {
+      // Change the URL of the UI Router state.
+      state.url = '/customurl';
+      return state;
+    }
+  }
+  ...
+  ...
+}); 
+```
 
 ## Adding State Parameters
 TO-DO
