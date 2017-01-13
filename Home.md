@@ -7,7 +7,7 @@ This is an Angular 1 library that serves as a helper library to make it easier t
  - [FormioFormBuilder](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioFormBuilder.js) - Allows form building, form management, and submission management within your application.
 
 ## Pre-requisite
-Any application using this helper library will need to make sure you install the Form.io Renderer library.
+Any application using this helper library will need to make sure you install the [ngFormio](https://github.com/formio/ngFormio) Renderer library.
 
 ### Bower installation
 ```
@@ -95,7 +95,28 @@ angular.module('myApp', [
   'ngFormioHelper',
   'formio',
   'ngMap'
-]
+])
+.constant('AppConfig', {
+  appUrl: 'https://wuhdbdzaucyashb.form.io,
+  apiUrl: 'https://api.form.io',
+})
+.config([
+  'AppConfig',
+  'FormioProvider',
+  'FormioAuthProvider',
+  '$locationProvider',
+  function(
+    AppConfig,
+    FormioProvider,
+    FormioAuthProvider,
+    $locationProvider
+  ) {
+    // Only use "#" for the states.
+    $locationProvider.hashPrefix('');
+
+    // Set the appUrl and the apiUrl
+    FormioProvider.setAppUrl(AppConfig.appUrl);
+    FormioProvider.setApiUrl(AppConfig.apiUrl);
 ```
 
 ## Events
