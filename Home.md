@@ -1,10 +1,10 @@
 # ngFormioHelper Docs
+This is an Angular 1 library that serves as a helper library to make it easier to build Form based applications using the Form.io platform. This includes anything from Authentication management, Resource Management, Form Building and Form Management. This library contains 4 major providers, which are as follows.
 
-#### Note: Relative to your index.html, there must be a views/user/auth.html
-
-Required files (relative to index.html):
-- views/user/auth.html
-- views/user/(any "name" instances of the .register method).html
+ - [FormioResource](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioResource.js) - Handles Form.io resource management within your application, including all CRUD operations and UI Router states.
+ - [FormioAuth](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioAuth.js) - This handles the authentication within your application as well as registers some UI Router states to handle authentication.
+ - [FormioForms](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioForms.js) - Handles form and submission management and allows you to attach Forms to existing resources.
+ - [FormioFormBuilder](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioFormBuilder.js) - Allows form building, form management, and submission management within your application.
 
 ## FormioProvider
 
