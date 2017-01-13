@@ -43,51 +43,51 @@ __FormioResource.register(name, url, options)__
               <td>The title to show for the resource within the Abstract view.</td>
             </tr>
             <tr>
-              <td>__base__</td>
+              <td>**base**</td>
               <td>The UI Router state that is the parent to this resource. This is handy for representing nested resources.</td>
             </tr>
             <tr>
-              <td>__parent__</td>
+              <td>**parent**</td>
               <td>The name of the parent resource.</td>
             </tr>
             <tr>
-              <td>__parents__</td>
+              <td>**parents**</td>
               <td>The names of all the "parent" resources for this resource. These are not UI router states, but rather just the names of the resources which are parents.</td>
             </tr>
             <tr>
-              <td>__alter__</td>
+              <td>**alter**</td>
               <td>An object of alter handlers. See **Altering states** below</td>
             </tr>
             <tr>
-              <td>__defaultValue__</td>
+              <td>**defaultValue**</td>
               <td>The default value to provide to the Submission when creating a new resource in the Create state.</td>
             </tr>
             <tr>
-              <td>__endpoint__</td>
+              <td>**endpoint**</td>
               <td>A custom endpoint to retrieve data for the Abstract state. Good for integration with external systems.</td>
             </tr>
             <tr>
-              <td>__templates__</td>
+              <td>**templates**</td>
               <td>Overrides to the templates provided to each main state. See **Overriding Templates** below.</td>
             </tr>
             <tr>
-              <td>__controllers__</td>
+              <td>**controllers**</td>
               <td>Overrides to the controllers provided to each main state. See **Overriding Controllers** below.</td>
             </tr>
             <tr>
-              <td>__query__</td>
+              <td>**query**</td>
               <td>The query parameters to add to the UI Router states. See [UI Router Query Params](https://github.com/angular-ui/ui-router/wiki/URL-Routing#query-parameters)</td>
             </tr>
             <tr>
-              <td>__params__</td>
+              <td>**params**</td>
               <td>An object for the params to pass to each state for UI Router states. See **Adding state params** below.</td>
             </tr>
             <tr>
-              <td>__data__</td>
+              <td>**data**</td>
               <td>An object for the data to pass to each state for UI Router states. See **Adding state data** below.</td>
             </tr>
             <tr>
-              <td>__breadcrumb__</td>
+              <td>**breadcrumb**</td>
               <td>Adds a breadcrumb (thanks to [Angular BreadCrumb](https://github.com/ncuillery/angular-breadcrumb) to the Resource. See **Adding Breadcrumbs** below.</td>
             </tr>
           </table>
