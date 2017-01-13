@@ -39,7 +39,7 @@ __FormioResource.register(name, url, options)__
               <th>Description</th>
             </tr>
             <tr>
-              <td>__title__</td>
+              <th>title</th>
               <td>The title to show for the resource within the Abstract view.</td>
             </tr>
             <tr>
