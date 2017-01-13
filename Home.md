@@ -6,6 +6,26 @@ This is an Angular 1 library that serves as a helper library to make it easier t
  - [FormioForms](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioForms.js) - Handles form and submission management and allows you to attach Forms to existing resources.
  - [FormioFormBuilder](https://github.com/formio/ngFormioHelper/blob/master/src/providers/FormioFormBuilder.js) - Allows form building, form management, and submission management within your application.
 
+## Pre-requisite
+Any application using this helper library will need to make sure you install the Form.io Renderer library.
+
+### Bower installation
+```
+bower install --save ng-formio
+```
+
+### NPM installation
+```
+npm install --save ng-formio
+```
+
+And then include that as a module within your Angular 1 application.
+
+```
+angular.module('myApp', ['formio'])
+```
+
+
 ## Installation
 This is a library meant for Angular 1 applications which leverage [UI Router](https://github.com/angular-ui/ui-router) for routing. We recommend reading up on the documentation for UI Router to get a very good sense for the providers provided by this helper library. To install this library you will use the following within your application.
 
@@ -22,18 +42,19 @@ npm install --save ng-formio-helper
 Once this library is installed, you will then need to include it within your application as a module as follows.
 
 ```
-angular.module('myApp', ['ngFormioHelper'])
+angular.module('myApp', ['formio', 'ngFormioHelper'])
 ```
 
 If you are using the **FormioFormBuilder** provider, then you will also need to include that module as...
 
 ```
-angular.module('myApp', ['ngFormioHelper', 'ngFormBuilderHelper'])
+angular.module('myApp', ['formio', 'ngFormioHelper', 'ngFormBuilderHelper'])
 ```
 
 ## FormioProvider
+Before you can use this library, you will need to ensure that your application has established the **appUrl** and the **apiUrl** of your application, the **appUrl** is the Form.io Project API url for your application. For example, if your application is @ https://wuhdbdzaucyashb.form.io, this is is represented as your **appUrl**. The **apiUrl** will almost always be https://api.form.io, unless you are pointing to a different server via our Docker deployments. The following API's are provided to configure these settings.
 
-__.setBaseUrl(url);__
+__ FormioProvider.setApiUrl(url);__
 
 
 <table>
@@ -45,11 +66,37 @@ __.setBaseUrl(url);__
     <tr>
         <td>url</td>
         <td>String</td>
-        <td>The base url to your Form.io account</td>
+        <td>The api url to your Form.io deployment. Almost will always be https://api.form.io unless you are docker deployed.</td>
     </tr>
 </table>
 
-Example: `https://(your unique Form.io project ID).form.io/`
+__ FormioProvider.setAppUrl(url);__
+
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>url</td>
+        <td>String</td>
+        <td>The api url to your Form.io project.</td>
+    </tr>
+</table>
+
+### Example
+
+```
+angular.module('myApp', [
+  'ui.router',
+  'ui.bootstrap',
+  'ngFormioHelper',
+  'formio',
+  'ngMap'
+]
+```
 
 ## Events
 
