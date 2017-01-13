@@ -1,4 +1,4 @@
-The __FormioResource__ provider allows you to register your Form.io Resources so that all of your UI Router CRUD states will be registered for you. In almost every case, a __FormioResource__ will be registered for any **Resource** you have within your Form.io project. For example, if you create a **Customer** Resource within your Form.io project, a new __FormioResource__ will be registered to represent the CRUD operations for that Customer within your application.
+The __FormioResource__ provider allows you to register your Form.io Resources so that all of your [UI Router](https://github.com/angular-ui/ui-router) CRUD states will be registered for you. In almost every case, a __FormioResource__ will be registered for any **Resource** you have within your Form.io project. For example, if you create a **Customer** Resource within your Form.io project, a new __FormioResource__ will be registered to represent the CRUD operations for that Customer within your application.
 
 For every resource registration, there are 5 main states that you need to be concerned with when working with the __FormioResource__ provider.
 
