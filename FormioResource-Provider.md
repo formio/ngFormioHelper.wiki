@@ -275,3 +275,22 @@ FormioResourceProvider.register('customer', AppConfig.customerForm, {
   ...
 }); 
 ```
+
+## Hiding and Defaulting Components
+When you are within the __Create__ and __Edit__ states, you are able to hide and default certain components within the form using the ```$scope.hideComponents``` array, as well as have access to the ```$scope.submission``` of that resource as well. These two can be used to provide a default as well as hide certain components within the form. As an example, lets say you have a Resource that has a __Status__ field which you wish to hide within the create state and also provide a default. The way this works is as follows.
+
+```
+FormioResourceProvider.register('customer', AppConfig.customerForm, {
+  controllers: {
+    create: ['$scope', function($scope) {
+      // Default the status to pending.
+      $scope.submission = {
+        status: 'pending'
+      };
+
+      // Hide the field so they cannot change it.
+      $scope.hideComponents = ['status'];
+    }]
+  }
+});
+```
