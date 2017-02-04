@@ -38,6 +38,19 @@ __FormioResource.register(name, url, options)__
     </tr>
 </table>
 
+##### UI Router States #####
+
+The following [ui-router](https://github.com/angular-ui/ui-router) states are generated for each resource:
+
+| State | URL | Default Template
+| ------|-----|-----------------
+| baseName+‘Index' | url + name + queryParams |/resource/index.html |
+| baseName+‘Create' | /create/ + name + queryParams | /resource/create.html |
+| baseName | / + name + /: + queryId | /resource/resource.html |
+| baseName.’view' | / | /resource/view.html |
+| baseName.’edit | /edit | /resource/edit.html |
+| baseName.’delete' | /delete | /resource/delete.html |
+
 ### FormioResource.register Options ###
 The following are the options provided to the **FormioResource.register** method.
 <table>
